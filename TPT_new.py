@@ -7,7 +7,7 @@ import seaborn as sns
 from matplotlib.ticker import MaxNLocator
 import plotly.graph_objects as go
 
-st.set_page_config(page_title="TPT", page_icon="rocket", layout="wide")
+st.set_page_config(page_title="TPT", page_icon=":rocket:", layout="wide")
 
 #Def for Age Group Columns
     
