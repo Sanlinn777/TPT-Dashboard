@@ -70,7 +70,7 @@ def load_data():
     df['hiv'].replace('P','Pos', inplace = True)
     df['hiv'].replace('N','Neg', inplace = True)
     df['hiv'].replace('U','Unk', inplace = True)
-    df['hiv'].replace('','Unk', inplace = True)
+    
 
     df['outcome'].replace('C','Complete', inplace = True)
     df['outcome'].replace('I','Incomplete', inplace = True)
@@ -305,8 +305,9 @@ else:
     counts = df.assign(hiv_status=hiv_status).groupby("hiv_status")["year"].count()
     count_hiv_known = counts.get("Known", 0)
     count_hiv_unknown = counts.get("Unk", 0)
-    percent_hiv_known= (count_hiv_known/(count_hiv_known + count_hiv_unknown))*100
-
+    total_hiv = count_hiv_known + count_hiv_unknown
+    percent_hiv_known = (count_hiv_known / total_hiv * 100)
+    
     #HIV status known chart
     fig_hiv_known_percent = go.Figure(go.Indicator(
     mode = "gauge+number",
