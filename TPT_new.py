@@ -306,7 +306,7 @@ else:
     counts = df.assign(hiv_status=hiv_status).groupby("hiv_status")["year"].count()
     count_hiv_known = counts.get("Known", 0)
     count_hiv_unknown = counts.get("Unk", 0)
-    percent_hiv_known= (count_hiv_known/(count_hiv_known + count_hiv_unknown))*100
+    percent_hiv_known= (count_hiv_known["hiv_status"]/(count_hiv_known["hiv_status"] + count_hiv_unknown["hiv_status"]))*100
 
     #HIV status known chart
     fig_hiv_known_percent = go.Figure(go.Indicator(
