@@ -289,7 +289,7 @@ else:
     #HIV status known df
     df_hiv_known= df.groupby(['hiv'],as_index=False).agg({'year':'count'})
     df_hiv_known['hiv'].replace({'Neg':'Known','Pos':'Known'}, inplace=True)
-    #df_hiv_known= df_hiv_known.groupby(['hiv'],as_index=True).agg({'year': 'sum'})
+    df_hiv_known= df_hiv_known.groupby(['hiv'],as_index=True).agg({'year': 'sum'})
     if 'Known' in df_hiv_known.index and 'Unk' in df_hiv_known.index:
         pass
     elif 'Unk' in df_hiv_known.index:
