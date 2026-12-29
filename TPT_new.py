@@ -302,6 +302,7 @@ else:
 
     #count_hiv_known= df_hiv_known.loc['Known']
     #count_hiv_unknown= df_hiv_known.loc['Unk']
+    hiv_status = df["hiv"].replace({"Neg": "Known", "Pos": "Known"})
     counts = df.assign(hiv_status=hiv_status).groupby("hiv_status")["year"].count()
     count_hiv_known = counts.get("Known", 0)
     count_hiv_unknown = counts.get("Unk", 0)
