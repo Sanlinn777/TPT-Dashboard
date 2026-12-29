@@ -378,11 +378,13 @@ else:
     #count_tsr_denominator = count_tsr_not_success['year'] + count_tsr_success['year']
 
     #percent_tsr = (count_tsr_success['year']/count_tsr_denominator)*100
-
-   
-    counts = df_tsr.groupby('outcome')["year"].count()
-    count_tsr_success = counts.get('Tx success', 0)
-    count_tsr_not_success = counts.get('Tx not success', 0)
+    tsr_status = df_o8['outcome'].replace({'Complete':'Tx success','Incomplete':'Tx not success', 'Develop TB':'Tx not success', 
+                           'Discontinue by patient':'Tx not success','Discontinue due to Side Effect':'Tx not success',
+                                     'Not evaluated':'Tx not success', 'Died': 'Tx not success'})
+    tsr_counts = df_o8.assign(tsr_status=tsr_status).groupby('tsr_status')["year"].count()
+    
+    count_tsr_success = tsr_counts.get('Tx success', 0)
+    count_tsr_not_success = tsr_counts.get('Tx not success', 0)
     count_tsr_denominator = count_tsr_success + count_tsr_not_success
     percent_tsr = (count_tsr_success/count_tsr_denominator)*100
 
