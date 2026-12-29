@@ -38,7 +38,7 @@ def load_data():
     df = pd.read_excel("TPT data START FROM 2022_new.xlsx","TPT Registrar Entry Form")
     # Drop rows
     df.dropna(subset=['Year'], inplace=True)
-    df.dropna(subset=['hiv'], inplace=True)
+    
     # Convert Year to Int
     df['Year'] = df['Year'].astype(int)
     
@@ -54,6 +54,8 @@ def load_data():
     df.drop(['month',  'index_TB_no','index_type','gp_name','TPT_reg_date',
          'tpt_stop_date', 'remark'], axis=1, inplace=True)
     
+    # Drop rows
+    df.dropna(subset=['hiv'], inplace=True)
     # Data transformations
     
     df['sex']= df['sex'].str.upper()
