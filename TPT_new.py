@@ -68,7 +68,7 @@ def load_data():
     df['hiv'].replace('P','Pos', inplace = True)
     df['hiv'].replace('N','Neg', inplace = True)
     df['hiv'].replace('U','Unk', inplace = True)
-     df['hiv'].replace('','Unk', inplace = True)
+    df['hiv'].replace('','Unk', inplace = True)
 
     df['outcome'].replace('C','Complete', inplace = True)
     df['outcome'].replace('I','Incomplete', inplace = True)
