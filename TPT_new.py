@@ -373,11 +373,21 @@ else:
     else:
         df_tsr.loc['Tx success']= 0
 
-    count_tsr_success = df_tsr.loc['Tx success']
-    count_tsr_not_success = df_tsr.loc['Tx not success']
-    count_tsr_denominator = count_tsr_not_success['year'] + count_tsr_success['year']
+    #count_tsr_success = df_tsr.loc['Tx success']
+    #count_tsr_not_success = df_tsr.loc['Tx not success']
+    #count_tsr_denominator = count_tsr_not_success['year'] + count_tsr_success['year']
 
-    percent_tsr = (count_tsr_success['year']/count_tsr_denominator)*100
+    #percent_tsr = (count_tsr_success['year']/count_tsr_denominator)*100
+
+   
+    counts = df_tsr.groupby('outcome')["year"].count()
+    count_tsr_success = counts.get('Tx success', 0)
+    count_tsr_not_success = counts.get('Tx not success', 0)
+    count_tsr_denominator = count_tsr_success + count_tsr_not_success
+    percent_tsr = (count_tsr_success/count_tsr_denominator)*100
+
+    
+
 
     #TSR chart
     fig_tsr_percent = go.Figure(go.Indicator(
