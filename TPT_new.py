@@ -301,12 +301,19 @@ else:
 
     #count_hiv_known= df_hiv_known.loc['Known']
     #count_hiv_unknown= df_hiv_known.loc['Unk']
-    hiv_status = df["hiv"].replace({"Neg": "Known", "Pos": "Known"})
-    counts = df.assign(hiv_status=hiv_status).groupby("hiv_status")["year"].count()
-    count_hiv_known = counts.get("Known", 0)
-    count_hiv_unknown = counts.get("Unk", 0)
+    #hiv_status = df["hiv"].replace({"Neg": "Known", "Pos": "Known"})
+    #counts = df.assign(hiv_status=hiv_status).groupby("hiv_status")["year"].count()
+    #count_hiv_known = counts.get("Known", 0)
+    #count_hiv_unknown = counts.get("Unk", 0)
+    #total_hiv = count_hiv_known + count_hiv_unknown
+    #percent_hiv_known = (count_hiv_known / total_hiv * 100)
+
+    status = df["hiv"].astype("string").str.strip().str.casefold()
+    count_hiv_known = status.isin(["known"]).sum()
+    count_hiv_unknown = status.eq("unk").sum()
+
     total_hiv = count_hiv_known + count_hiv_unknown
-    percent_hiv_known = (count_hiv_known / total_hiv * 100)
+    percent_hiv_known = count_hiv_known / total_hiv * 100 if total_hiv else 0
     
     #HIV status known chart
     fig_hiv_known_percent = go.Figure(go.Indicator(
