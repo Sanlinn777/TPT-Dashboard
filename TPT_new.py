@@ -57,28 +57,47 @@ def load_data():
    
     # Data transformations
     
+    
     df['sex']= df['sex'].str.upper()
     df['hiv']= df['hiv'].str.upper()
     df['tpt_regimens']= df['tpt_regimens'].str.upper()
     df['outcome']= df['outcome'].str.upper()
       
-    df['sex'].replace('F','Female', inplace = True)
-    df['sex'].replace('M','Male', inplace = True)
-    df['sex'].replace('F','Female', inplace = True)
-    df['sex'].replace('M','Male', inplace = True)
+    #df['sex'].replace('F','Female', inplace = True)
+    #df['sex'].replace('M','Male', inplace = True)
+    #df['sex'].replace('F','Female', inplace = True)
+    #df['sex'].replace('M','Male', inplace = True)
 
-    df['hiv'].replace('P','Pos', inplace = True)
-    df['hiv'].replace('N','Neg', inplace = True)
-    df['hiv'].replace('U','Unk', inplace = True)
+    #df['hiv'].replace('P','Pos', inplace = True)
+    #df['hiv'].replace('N','Neg', inplace = True)
+    #df['hiv'].replace('U','Unk', inplace = True)
     
 
-    df['outcome'].replace('C','Complete', inplace = True)
-    df['outcome'].replace('I','Incomplete', inplace = True)
-    df['outcome'].replace('TB','Develop TB', inplace = True)
-    df['outcome'].replace('DC','Discontinue by patient', inplace = True)
-    df['outcome'].replace('SE','Discontinue due to Side Effect', inplace = True)
-    df['outcome'].replace('N','Not evaluated', inplace = True)
-    df['outcome'].replace('D','Died', inplace = True)
+    #df['outcome'].replace('C','Complete', inplace = True)
+    #df['outcome'].replace('I','Incomplete', inplace = True)
+    #df['outcome'].replace('TB','Develop TB', inplace = True)
+    #df['outcome'].replace('DC','Discontinue by patient', inplace = True)
+    #df['outcome'].replace('SE','Discontinue due to Side Effect', inplace = True)
+    #df['outcome'].replace('N','Not evaluated', inplace = True)
+    #df['outcome'].replace('D','Died', inplace = True)
+
+    sex_map = {"F": "Female", "M": "Male"}
+    hiv_map = {"P": "Pos", "N": "Neg", "U": "Unk"}
+    outcome_map = {
+    "C": "Complete",
+    "I": "Incomplete",
+    "TB": "Develop TB",
+    "DC": "Discontinue by patient",
+    "SE": "Discontinue due to Side Effect",
+    "N": "Not evaluated",
+    "D": "Died",
+    }
+
+    df = df.assign(
+    sex=df["sex"].astype("string").str.strip().str.upper().replace(sex_map),
+    hiv=df["hiv"].astype("string").str.strip().str.upper().replace(hiv_map),
+    outcome=df["outcome"].astype("string").str.strip().str.upper().replace(outcome_map),
+    )
 
     
     df['age_group_detail'] = df['age'].apply(categorize_age_group_detail)
