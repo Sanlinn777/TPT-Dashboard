@@ -38,6 +38,7 @@ def load_data():
     df = pd.read_excel("TPT data START FROM 2022_new.xlsx","TPT Registrar Entry Form")
     # Drop rows
     df.dropna(subset=['Year'], inplace=True)
+    df.dropna(subset=['hiv'], inplace=True)
     # Convert Year to Int
     df['Year'] = df['Year'].astype(int)
     
