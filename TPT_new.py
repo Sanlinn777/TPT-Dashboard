@@ -134,7 +134,7 @@ selected_age = st.sidebar.slider(
 selected_sex = st.sidebar.multiselect(
     "Select the Gender:",
     options=df["sex"].unique(),
-    default=['Male','Female'])
+    default=df["sex"].unique())
 
 TPT_Regimen_Type = st.sidebar.multiselect(
     "Select the TPT Regimen Type:",
